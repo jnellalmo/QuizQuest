@@ -275,6 +275,9 @@ document.getElementById("continueModeBtn").addEventListener("click", () => {
 
 /* BATTLE QUIZ EVENTS */
 
+
+/* BATTLE QUIZ EVENTS */
+
 document.getElementById("startBattleBtn").addEventListener("click", startBattleQuiz);
 
 document.getElementById("lockBattleAnswerBtn").addEventListener("click", lockBattleAnswer);
@@ -284,6 +287,13 @@ document.getElementById("battlePlayer1Input").addEventListener("input", updateBa
 document.getElementById("showP2QuestionBtn").addEventListener("click", startPlayer2Turn);
 
 document.getElementById("nextBattleRoundBtn").addEventListener("click", advanceBattleRound);
+
+document.getElementById("battlePlayAgainBtn").addEventListener("click", startBattleQuiz);
+
+document.getElementById("battleResultsHomeBtn").addEventListener("click", () => {
+    showScreen("homeScreen");
+});
+
 
 /* LOGOUT */
 
