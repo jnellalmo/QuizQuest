@@ -272,13 +272,16 @@ document.getElementById("continueModeBtn").addEventListener("click", () => {
         openPlayerSetup();
     }
 });
+
 /* BATTLE QUIZ EVENTS */
 
 document.getElementById("startBattleBtn").addEventListener("click", startBattleQuiz);
 
+document.getElementById("lockBattleAnswerBtn").addEventListener("click", lockBattleAnswer);
+
 document.getElementById("battlePlayer1Input").addEventListener("input", updateBattleFirstHint);
 
-document.getElementById("lockBattleAnswerBtn").addEventListener("click", lockBattleAnswer);
+document.getElementById("showP2QuestionBtn").addEventListener("click", startPlayer2Turn);
 
 /* LOGOUT */
 
