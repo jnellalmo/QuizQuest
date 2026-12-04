@@ -272,6 +272,11 @@ document.getElementById("continueModeBtn").addEventListener("click", () => {
         openPlayerSetup();
     }
 });
+/* BATTLE QUIZ EVENTS */
+
+document.getElementById("startBattleBtn").addEventListener("click", startBattleQuiz);
+
+document.getElementById("battlePlayer1Input").addEventListener("input", updateBattleFirstHint);
 
 
 
