@@ -294,6 +294,11 @@ document.getElementById("battleResultsHomeBtn").addEventListener("click", () => 
     showScreen("homeScreen");
 });
 
+document.getElementById("exitBattleBtn").addEventListener("click", exitBattleQuiz);
+
+document.getElementById("exitBattleHandoffBtn").addEventListener("click", exitBattleQuiz);
+
+document.getElementById("exitBattleRoundBtn").addEventListener("click", exitBattleQuiz);
 
 /* LOGOUT */
 
