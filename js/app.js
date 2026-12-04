@@ -300,6 +300,8 @@ document.getElementById("exitBattleHandoffBtn").addEventListener("click", exitBa
 
 document.getElementById("exitBattleRoundBtn").addEventListener("click", exitBattleQuiz);
 
+document.getElementById("battleResultsCloseBtn").addEventListener("click", exitBattleQuiz);
+
 /* LOGOUT */
 
 function handleLogout() {
