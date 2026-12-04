@@ -1,7 +1,8 @@
 
-const CACHE_NAME = "quizquest-v3";
+const CACHE_NAME = "quizquest-v4";
 
 const ASSETS_TO_CACHE = [
+    "./",
     "./index.html",
     "./css/style.css",
     "./data/questions.js",
@@ -42,19 +43,19 @@ self.addEventListener("fetch", event => {
 
     const url = new URL(request.url);
 
-    // Only handle requests from this website
     if (url.origin !== self.location.origin) return;
 
-    // PAGE REQUESTS
+    // HTML PAGE
     if (request.mode === "navigate") {
         event.respondWith(
-            fetch(request)
-                .catch(() => caches.match("./index.html"))
+            fetch(request).catch(() =>
+                caches.match("./index.html")
+            )
         );
         return;
     }
 
-    // FILE REQUESTS (CSS, JS, images, etc.)
+    // CSS, JAVASCRIPT AND OTHER FILES
     event.respondWith(
         caches.match(request, { ignoreSearch: true })
             .then(cached => {
@@ -65,12 +66,20 @@ self.addEventListener("fetch", event => {
                         return response;
                     }
 
-                    const copy = response.clone();
-
-                    return caches.open(CACHE_NAME).then(cache =>
-                        cache.put(request, copy).then(() => response)
-                    );
+                    return caches.open(CACHE_NAME).then(cache => {
+                        cache.put(request, response.clone());
+                        return response;
+                    });
                 });
             })
+            .catch(() => new Response(
+                "This file is not available offline.",
+                {
+                    status: 503,
+                    headers: {
+                        "Content-Type": "text/plain"
+                    }
+                }
+            ))
     );
 });
