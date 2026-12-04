@@ -283,6 +283,8 @@ document.getElementById("battlePlayer1Input").addEventListener("input", updateBa
 
 document.getElementById("showP2QuestionBtn").addEventListener("click", startPlayer2Turn);
 
+document.getElementById("nextBattleRoundBtn").addEventListener("click", advanceBattleRound);
+
 /* LOGOUT */
 
 function handleLogout() {
