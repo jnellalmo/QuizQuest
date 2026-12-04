@@ -1,6 +1,7 @@
-const CACHE_NAME = "quizquest-v2";
+
+const CACHE_NAME = "quizquest-v3";
+
 const ASSETS_TO_CACHE = [
-    "./",
     "./index.html",
     "./css/style.css",
     "./data/questions.js",
@@ -11,33 +12,65 @@ const ASSETS_TO_CACHE = [
     "./manifest.json"
 ];
 
+// INSTALL
 self.addEventListener("install", event => {
-    event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS_TO_CACHE)));
-    self.skipWaiting();
+    event.waitUntil(
+        caches.open(CACHE_NAME)
+            .then(cache => cache.addAll(ASSETS_TO_CACHE))
+            .then(() => self.skipWaiting())
+    );
 });
 
+// ACTIVATE
 self.addEventListener("activate", event => {
     event.waitUntil(
         caches.keys().then(keys =>
-            Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
-        )
+            Promise.all(
+                keys
+                    .filter(key => key !== CACHE_NAME)
+                    .map(key => caches.delete(key))
+            )
+        ).then(() => self.clients.claim())
     );
-    self.clients.claim();
 });
 
+// FETCH
 self.addEventListener("fetch", event => {
-    if (event.request.method !== "GET") return;
+    const request = event.request;
+
+    if (request.method !== "GET") return;
+
+    const url = new URL(request.url);
+
+    // Only handle requests from this website
+    if (url.origin !== self.location.origin) return;
+
+    // PAGE REQUESTS
+    if (request.mode === "navigate") {
+        event.respondWith(
+            fetch(request)
+                .catch(() => caches.match("./index.html"))
+        );
+        return;
+    }
+
+    // FILE REQUESTS (CSS, JS, images, etc.)
     event.respondWith(
-        caches.match(event.request).then(cached => {
-            if (cached) return cached;
-            return fetch(event.request)
-                .then(res => {
-                    if (!res || res.status !== 200) return res;
-                    const copy = res.clone();
-                    caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
-                    return res;
-                })
-                .catch(() => caches.match("./index.html"));
-        })
+        caches.match(request, { ignoreSearch: true })
+            .then(cached => {
+                if (cached) return cached;
+
+                return fetch(request).then(response => {
+                    if (!response || !response.ok) {
+                        return response;
+                    }
+
+                    const copy = response.clone();
+
+                    return caches.open(CACHE_NAME).then(cache =>
+                        cache.put(request, copy).then(() => response)
+                    );
+                });
+            })
     );
 });
