@@ -278,7 +278,7 @@ document.getElementById("startBattleBtn").addEventListener("click", startBattleQ
 
 document.getElementById("battlePlayer1Input").addEventListener("input", updateBattleFirstHint);
 
-
+document.getElementById("lockBattleAnswerBtn").addEventListener("click", lockBattleAnswer);
 
 /* LOGOUT */
 
