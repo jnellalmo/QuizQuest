@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "quizquest-v5";
+const CACHE_NAME = "quizquest-v6";
 
 const ASSETS_TO_CACHE = [
     "./",
