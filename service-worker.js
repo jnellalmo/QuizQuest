@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "quizquest-v6";
+const CACHE_NAME = "quizquest-v5";
 
 const ASSETS_TO_CACHE = [
     "./",
@@ -11,7 +11,7 @@ const ASSETS_TO_CACHE = [
     "./js/battle.js",
     "./js/app.js",
     "./manifest.json",
-    "./assets/icons/quizquest-logo.png"
+    "./assets/audio/background-music.mp3"
 ];
 
 // INSTALL
