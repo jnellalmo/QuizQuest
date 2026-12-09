@@ -1,3 +1,4 @@
+
 /* ==========================================
    QUIZQUEST - MAIN APPLICATION
 ========================================== */
@@ -63,7 +64,6 @@ function formatHistoryDate(isoOrDateText) {
 }
 
 /* LOAD HOME DASHBOARD */
-   
 
 function loadDashboard() {
     const player = getCurrentPlayer();
@@ -79,7 +79,7 @@ function loadDashboard() {
     document.getElementById("homeLevelText").textContent = `Level ${level} · ${title}`;
 
     renderPreviousScores(player);
-     evaluateAndSaveAchievements(player);
+    evaluateAndSaveAchievements(player);
     renderLeaderboard();
     renderProfile();
     renderAchievements();
@@ -273,31 +273,31 @@ document.getElementById("continueModeBtn").addEventListener("click", () => {
     }
 });
 
-   /* BATTLE QUIZ EVENTS */
-   
-   document.getElementById("startBattleBtn").addEventListener("click", startBattleQuiz);
-   
-   document.getElementById("lockBattleAnswerBtn").addEventListener("click", lockBattleAnswer);
-   
-   document.getElementById("battlePlayer1Input").addEventListener("input", updateBattleFirstHint);
-   
-   document.getElementById("showP2QuestionBtn").addEventListener("click", startPlayer2Turn);
-   
-   document.getElementById("nextBattleRoundBtn").addEventListener("click", advanceBattleRound);
-   
-   document.getElementById("battlePlayAgainBtn").addEventListener("click", startBattleQuiz);
-   
-   document.getElementById("battleResultsHomeBtn").addEventListener("click", () => {
-       showScreen("homeScreen");
-   });
-   
-   document.getElementById("exitBattleBtn").addEventListener("click", exitBattleQuiz);
-   
-   document.getElementById("exitBattleHandoffBtn").addEventListener("click", exitBattleQuiz);
-   
-   document.getElementById("exitBattleRoundBtn").addEventListener("click", exitBattleQuiz);
-   
-   document.getElementById("battleResultsCloseBtn").addEventListener("click", exitBattleQuiz);
+/* BATTLE QUIZ EVENTS */
+
+document.getElementById("startBattleBtn").addEventListener("click", startBattleQuiz);
+
+document.getElementById("lockBattleAnswerBtn").addEventListener("click", lockBattleAnswer);
+
+document.getElementById("battlePlayer1Input").addEventListener("input", updateBattleFirstHint);
+
+document.getElementById("showP2QuestionBtn").addEventListener("click", startPlayer2Turn);
+
+document.getElementById("nextBattleRoundBtn").addEventListener("click", advanceBattleRound);
+
+document.getElementById("battlePlayAgainBtn").addEventListener("click", startBattleQuiz);
+
+document.getElementById("battleResultsHomeBtn").addEventListener("click", () => {
+    showScreen("homeScreen");
+});
+
+document.getElementById("exitBattleBtn").addEventListener("click", exitBattleQuiz);
+
+document.getElementById("exitBattleHandoffBtn").addEventListener("click", exitBattleQuiz);
+
+document.getElementById("exitBattleRoundBtn").addEventListener("click", exitBattleQuiz);
+
+document.getElementById("battleResultsCloseBtn").addEventListener("click", exitBattleQuiz);
 
 /* LOGOUT */
 
@@ -335,8 +335,6 @@ document.querySelectorAll("[data-submode]").forEach(btn => {
         syncPlayerSetupUI();
     });
 });
-
-
 
 document.querySelectorAll("[data-setup-category]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -695,14 +693,17 @@ document.getElementById("editProfileForm").addEventListener("submit", event => {
 
 let audioCtx = null;
 let musicInterval = null;
+let backgroundMusicAudio = null;
 
 function playClickSound() {
     const s = getSettings();
     if (!s.soundEffects) return;
+
     try {
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return;
         if (!audioCtx) audioCtx = new Ctx();
+
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = "sine";
@@ -716,34 +717,63 @@ function playClickSound() {
     } catch (_) {}
 }
 
-function syncBackgroundMusic(enabled) {
-    if (musicInterval) {
-        clearInterval(musicInterval);
-        musicInterval = null;
-    }
-    if (!enabled) return;
+function playAnswerSound(isCorrect) {
+    const settings = getSettings();
+    if (!settings.soundEffects) return;
 
-    const notes = [261.63, 329.63, 392.0, 493.88];
-    let step = 0;
-    musicInterval = setInterval(() => {
-        try {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (!Ctx) return;
-            if (!audioCtx) audioCtx = new Ctx();
+    try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+
+        if (!audioCtx) audioCtx = new Ctx();
+
+        if (audioCtx.state === "suspended") {
+            audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        const notes = isCorrect ? [660, 880] : [220, 165];
+
+        notes.forEach((frequency, index) => {
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
-            osc.type = "triangle";
-            osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
-            gain.gain.setValueAtTime(0.015, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.7);
+            const startTime = now + index * 0.13;
+
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(frequency, startTime);
+            gain.gain.setValueAtTime(0.0001, startTime);
+            gain.gain.exponentialRampToValueAtTime(0.12, startTime + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.12);
+
             osc.connect(gain);
             gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.7);
-            step++;
-        } catch (_) {}
-    }, 900);
+            osc.start(startTime);
+            osc.stop(startTime + 0.13);
+        });
+    } catch (error) {
+        console.warn("Unable to play answer sound:", error);
+    }
 }
+
+function syncBackgroundMusic(enabled) {
+    if (!enabled) {
+        if (backgroundMusicAudio) {
+            backgroundMusicAudio.pause();
+        }
+        return;
+    }
+
+    if (!backgroundMusicAudio) {
+        backgroundMusicAudio = new Audio("./assets/audio/background-music.mp3");
+        backgroundMusicAudio.loop = true;
+        backgroundMusicAudio.volume = 0.18;
+    }
+
+    backgroundMusicAudio.play().catch(error => {
+        console.log("Background music will start after user interaction.");
+    });
+}
+
 
 function applySettingsToUI() {
     const s = getSettings();
@@ -777,16 +807,13 @@ function applySettingsToUI() {
 });
 
 document.addEventListener("click", event => {
-    if (event.target.closest("button")) playClickSound();
-});
-
-document.getElementById("resetProgressBtn").addEventListener("click", () => {
-    if (!confirm("Reset all your scores, history, and achievements? This cannot be undone.")) {
-        return;
+    if (event.target.closest("button")) {
+        playClickSound();
     }
-    resetCurrentPlayerProgress();
-    loadDashboard();
-    alert("Your game progress has been reset.");
+
+    if (getSettings().backgroundMusic) {
+        syncBackgroundMusic(true);
+    }
 });
 
 /* SETTINGS INIT & OFFLINE SERVICE WORKER REGISTRATION */
