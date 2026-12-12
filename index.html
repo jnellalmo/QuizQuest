@@ -354,9 +354,10 @@
                 </div>
             </div>
 
+            
+               <p id="setupSummaryText" class="cta-caption">Classic · Programming · Medium</p>
             <div class="sticky-bottom-cta">
                 <button type="button" id="startQuizBtn" class="btn btn-primary full-width">Start quiz →</button>
-                <p id="setupSummaryText" class="cta-caption">Classic · Programming · Medium</p>
             </div>
         </div>
     </section>
@@ -998,6 +999,10 @@
 
             <span class="eyebrow-muted">YOUR PROGRESS</span>
 
+           <p class="cta-caption" style="text-align:left; margin: 6px 0 8px;">
+                You'll be asked to confirm before anything is reset.
+            </p>
+
             <button type="button" id="resetProgressBtn" class="reset-danger-card">
                 <div>
                     <strong>Reset game progress</strong>
@@ -1005,9 +1010,8 @@
                 </div>
                 <span>›</span>
             </button>
-            <p class="cta-caption" style="text-align:left; margin: 6px 0 18px;">
-                You'll be asked to confirm before anything is reset.
-            </p>
+
+            
 
             <div class="about-green-card">
                 <strong>About QuizQuest</strong>
@@ -1047,6 +1051,11 @@
 
 </main>
 
+<!-- SUPABASE LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+
+<!-- QUIZQUEST SCRIPTS -->
 <script src="js/storage.js"></script>
 <script src="data/questions.js"></script>
 <script src="js/quiz.js"></script>
