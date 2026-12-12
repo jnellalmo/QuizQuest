@@ -49,7 +49,7 @@ function syncPlayerSetupUI() {
     document.querySelectorAll("[data-difficulty]").forEach(btn => {
         const isSelected = btn.dataset.difficulty === normalDifficulty;
         btn.classList.toggle("selected", isSelected);
-        btn.textContent = isSelected ? "✓ " + btn.dataset.difficulty : btn.dataset.difficulty;
+        btn.textContent = btn.dataset.difficulty;
     });
 
     document.getElementById("setupSummaryText").textContent =
