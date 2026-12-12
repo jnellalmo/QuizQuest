@@ -1890,3 +1890,35 @@ body.light-mode .settings-toggle-card {
     object-fit: contain;
     display: block;
 }
+
+/* ==========================================
+   MOVE CTA TEXT ABOVE ITS BUTTONS
+========================================== */
+
+/* Home, setup, battle, and game mode buttons */
+.sticky-bottom-cta,
+.play-cta-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Move captions above their buttons */
+.sticky-bottom-cta > .cta-caption,
+.play-cta-card > .cta-caption {
+    order: -1;
+    margin-top: 0;
+    margin-bottom: 4px;
+}
+
+/* Normal quiz action buttons */
+.quiz-actions-area {
+    display: flex;
+    flex-direction: column;
+}
+
+.quiz-actions-area > .cta-caption {
+    order: -1;
+    margin-top: 0;
+    margin-bottom: 8px;
+}
