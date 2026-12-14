@@ -692,11 +692,15 @@ document.getElementById("editProfileForm").addEventListener("submit", event => {
     }
 });
 
+
 /* OFFLINE WEB AUDIO & SETTINGS */
 
 let audioCtx = null;
-let musicInterval = null;
-let backgroundMusicAudio = null;
+let dashboardMusicAudio = null;
+let gameplayMusicAudio = null;
+let currentScreenId = "";
+
+/* CLICK SOUND */
 
 function playClickSound() {
     const s = getSettings();
@@ -709,16 +713,23 @@ function playClickSound() {
 
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
+
         osc.type = "sine";
         osc.frequency.setValueAtTime(520, audioCtx.currentTime);
         gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+        gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            audioCtx.currentTime + 0.08
+        );
+
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start();
         osc.stop(audioCtx.currentTime + 0.08);
     } catch (_) {}
 }
+
+/* CORRECT & WRONG ANSWER SOUND */
 
 function playAnswerSound(isCorrect) {
     const settings = getSettings();
@@ -758,28 +769,89 @@ function playAnswerSound(isCorrect) {
     }
 }
 
-function syncBackgroundMusic(enabled) {
-    if (!enabled) {
-        if (backgroundMusicAudio) {
-            backgroundMusicAudio.pause();
-        }
+/* DASHBOARD & GAMEPLAY MUSIC */
+
+function pauseBackgroundTracks() {
+    if (dashboardMusicAudio) dashboardMusicAudio.pause();
+    if (gameplayMusicAudio) gameplayMusicAudio.pause();
+}
+
+function syncMusicForScreen(screenId) {
+    currentScreenId = screenId || currentScreenId;
+
+    const settings = getSettings();
+
+    if (!settings.backgroundMusic) {
+        pauseBackgroundTracks();
         return;
     }
 
-    if (!backgroundMusicAudio) {
-        backgroundMusicAudio = new Audio("./assets/audio/background-music.mp3");
-        backgroundMusicAudio.loop = true;
-        backgroundMusicAudio.volume = 0.18;
+    const dashboardScreens = ["homeScreen"];
+
+    const gameplayScreens = [
+        "playerSetupScreen",
+        "quizScreen",
+        "resultsScreen",
+        "reviewAnswersScreen",
+        "battleSetupScreen",
+        "battleScreen",
+        "battleHandoffScreen",
+        "battleRoundResultScreen",
+        "battleResultsScreen"
+    ];
+
+    if (dashboardScreens.includes(currentScreenId)) {
+        if (gameplayMusicAudio) gameplayMusicAudio.pause();
+
+        if (!dashboardMusicAudio) {
+            dashboardMusicAudio = new Audio(
+                "./assets/audio/background-music.mp3"
+            );
+            dashboardMusicAudio.loop = true;
+            dashboardMusicAudio.volume = 0.18;
+        }
+
+        dashboardMusicAudio.play().catch(() => {
+            console.log("Dashboard music will start after interaction.");
+        });
+
+        return;
     }
 
-    backgroundMusicAudio.play().catch(error => {
-        console.log("Background music will start after user interaction.");
-    });
+    if (gameplayScreens.includes(currentScreenId)) {
+        if (dashboardMusicAudio) dashboardMusicAudio.pause();
+
+        if (!gameplayMusicAudio) {
+            gameplayMusicAudio = new Audio(
+                "./assets/audio/gameplay.mp3"
+            );
+            gameplayMusicAudio.loop = true;
+            gameplayMusicAudio.volume = 0.18;
+        }
+
+        gameplayMusicAudio.play().catch(() => {
+            console.log("Gameplay music will start after interaction.");
+        });
+
+        return;
+    }
+
+    pauseBackgroundTracks();
 }
 
+function syncMusicForCurrentScreen() {
+    const activeScreen = document.querySelector(".screen.active");
+
+    syncMusicForScreen(
+        activeScreen ? activeScreen.id : currentScreenId
+    );
+}
+
+/* SETTINGS DISPLAY */
 
 function applySettingsToUI() {
     const s = getSettings();
+
     document.getElementById("soundToggle").checked = s.soundEffects;
     document.getElementById("musicToggle").checked = s.backgroundMusic;
     document.getElementById("darkModeToggle").checked = s.darkMode;
@@ -787,9 +859,11 @@ function applySettingsToUI() {
     document.getElementById("soundStatusDesc").textContent = s.soundEffects
         ? "On · Feedback and button sounds"
         : "Off · Muted feedback sounds";
+
     document.getElementById("musicStatusDesc").textContent = s.backgroundMusic
-        ? "On · Soft ambient background music"
+        ? "On · Dashboard and gameplay music"
         : "Off · Play without background music";
+
     document.getElementById("darkModeStatusDesc").textContent = s.darkMode
         ? "On · Deep purple night appearance"
         : "Off · Using the light appearance";
@@ -797,17 +871,22 @@ function applySettingsToUI() {
     document.body.classList.toggle("light-mode", !s.darkMode);
 }
 
+/* SETTINGS EVENT LISTENERS */
+
 ["soundToggle", "musicToggle", "darkModeToggle"].forEach(id => {
     document.getElementById(id).addEventListener("change", () => {
-        const updated = saveSettings({
+        saveSettings({
             soundEffects: document.getElementById("soundToggle").checked,
             backgroundMusic: document.getElementById("musicToggle").checked,
             darkMode: document.getElementById("darkModeToggle").checked
         });
+
         applySettingsToUI();
-        syncBackgroundMusic(updated.backgroundMusic);
+        syncMusicForCurrentScreen();
     });
 });
+
+/* CLICK EVENTS */
 
 document.addEventListener("click", event => {
     if (event.target.closest("button")) {
@@ -815,7 +894,7 @@ document.addEventListener("click", event => {
     }
 
     if (getSettings().backgroundMusic) {
-        syncBackgroundMusic(true);
+        syncMusicForCurrentScreen();
     }
 });
 
@@ -828,3 +907,4 @@ window.addEventListener("DOMContentLoaded", () => {
         navigator.serviceWorker.register("./service-worker.js").catch(() => {});
     }
 });
+
