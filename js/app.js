@@ -23,6 +23,9 @@ function showScreen(screenId) {
     document.querySelectorAll(".nav-item").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.screen === screenId);
     });
+
+    // Change music depending on the active screen.
+    syncMusicForScreen(screenId);
 }
 
 function showMessage(elementId, message, type) {
