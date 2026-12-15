@@ -1843,22 +1843,112 @@ button {
     max-width: 400px;
 }
 
-/* LIGHT MODE APPEARANCE (SETTINGS TOGGLE) */
+
+
+/* ==========================================
+   LIGHT MODE APPEARANCE (UPDATED)
+========================================== */
 
 body.light-mode {
-    --bg-primary: #F5F3FF;
-    --bg-deep: #EDE9FE;
+    --bg-primary: #F5F0FF;
+    --bg-deep: #EEE7FF;
+
     --surface: #FFFFFF;
     --surface-soft: #F3E8FF;
-    --surface-input: #F5F3FF;
-    --border-purple: #C4B5FD;
-    --white: #1E0745;
-    --text-muted: #5B4B7A;
+    --surface-input: #FBFAFF;
+
+    --border-purple: #D8C8F0;
+
+    --cyan: #0E7490;
+    --cyan-hover: #155E75;
+    --cyan-text-dark: #FFFFFF;
+
+    --white: #24133F;
+    --text-muted: #6B5B83;
+
+    --gold: #A16207;
 }
 
-body.light-mode .bottom-nav {
-    background: rgba(255, 255, 255, 0.95);
+/* PAGE BACKGROUND */
+
+body.light-mode {
+    background: linear-gradient(
+        160deg,
+        var(--bg-primary) 0%,
+        var(--bg-deep) 100%
+    );
 }
+
+/* BOTTOM NAVIGATION */
+
+body.light-mode .bottom-nav {
+    background: rgba(255, 255, 255, 0.96);
+    border-top: 1px solid var(--border-purple);
+}
+
+body.light-mode .nav-item.active {
+    background: var(--surface-soft);
+    color: var(--cyan);
+}
+
+/* PROFILE BANNER */
+
+body.light-mode .profile-banner {
+    background: rgba(255, 255, 255, 0.65);
+}
+
+body.light-mode .profile-banner:hover {
+    background: #FFFFFF;
+}
+
+/* SELECTED CARDS */
+
+body.light-mode .category-card.selected,
+body.light-mode .choice-card.selected,
+body.light-mode .pill-choice.selected {
+    background: var(--cyan);
+    border-color: var(--cyan);
+    color: #FFFFFF;
+}
+
+/* QUIZ OPTIONS */
+
+body.light-mode .answer-option.selected {
+    background: var(--cyan);
+    border-color: var(--cyan);
+    color: #FFFFFF;
+}
+
+body.light-mode .answer-option.selected .option-letter {
+    background: rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+}
+
+/* PROGRESS BAR */
+
+body.light-mode .quiz-progress-track {
+    background: #DDD6E8;
+}
+
+/* PROFILE AVATAR */
+
+body.light-mode .profile-avatar-square {
+    color: #24133F;
+}
+
+/* SETTINGS */
+
+body.light-mode .settings-toggle-card {
+    background: #FFFFFF;
+    color: #24133F;
+    border: 1px solid var(--border-purple);
+}
+
+body.light-mode .settings-copy small {
+    color: #6B5B83;
+}
+
+/* PRESERVE FEEDBACK COLORS */
 
 body.light-mode .feedback-card.correct,
 body.light-mode .feedback-card.incorrect,
@@ -1868,27 +1958,6 @@ body.light-mode .answer-option.incorrect,
 body.light-mode .reset-danger-card,
 body.light-mode .about-green-card {
     color: #FFFFFF;
-}
-
-body.light-mode .settings-toggle-card {
-    border: 1px solid var(--border-purple);
-}
-.brand-badge {
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.brand-badge img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
 }
 
 /* ==========================================
@@ -1921,4 +1990,129 @@ body.light-mode .settings-toggle-card {
     order: -1;
     margin-top: 0;
     margin-bottom: 8px;
+}
+
+/* ==========================================
+   QUIZQUEST LOGO - LIGHT & DARK MODE
+========================================== */
+
+.brand-badge {
+    background: transparent;
+    overflow: hidden;
+    padding: 0;
+}
+
+.brand-badge img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+/* ==========================================
+   LIGHT MODE - IMPROVED TEXT READABILITY
+   DARK MODE REMAINS UNCHANGED
+========================================== */
+
+/* Main text color */
+body.light-mode {
+    color: #24133F;
+}
+
+/* General secondary text */
+body.light-mode .subtitle,
+body.light-mode .dim-note,
+body.light-mode .cta-caption,
+body.light-mode .quiz-submeta-row,
+body.light-mode .quiz-tag,
+body.light-mode .privacy-note,
+body.light-mode .field-hint,
+body.light-mode .review-answer-line {
+    color: #554568 !important;
+}
+
+/* Quiz information box */
+body.light-mode .feedback-card.info {
+    color: #24133F !important;
+}
+
+body.light-mode .feedback-card.info strong,
+body.light-mode .feedback-card.info .feedback-body {
+    color: #24133F !important;
+}
+
+/* Quiz question and headings */
+body.light-mode .quiz-question-text,
+body.light-mode .quiz-screen-title,
+body.light-mode .meta-strong {
+    color: #24133F;
+}
+
+/* Input fields */
+body.light-mode input,
+body.light-mode select,
+body.light-mode textarea {
+    color: #24133F;
+}
+
+/* Keep selected buttons readable */
+body.light-mode .answer-option.selected,
+body.light-mode .category-card.selected,
+body.light-mode .choice-card.selected,
+body.light-mode .pill-choice.selected,
+body.light-mode .btn-primary {
+    color: #FFFFFF;
+}
+
+/* Keep feedback status colors unchanged */
+body.light-mode .feedback-card.correct,
+body.light-mode .feedback-card.incorrect,
+body.light-mode .feedback-card.timeout {
+    color: #FFFFFF;
+}
+
+/* ==========================================
+   LIGHT MODE - INCORRECT ANSWER FEEDBACK
+========================================== */
+
+body.light-mode .feedback-card.incorrect {
+    background: #D94A4A !important;
+    border: 1px solid #C83D3D !important;
+    color: #FFFFFF !important;
+}
+
+body.light-mode .feedback-card.incorrect * {
+    color: #FFFFFF !important;
+}
+
+/* ==========================================
+   LIGHT MODE - CORRECT ANSWER FEEDBACK
+========================================== */
+
+body.light-mode .feedback-card.correct {
+    background: #1B6B3C !important;
+    border: 1px solid #23834B !important;
+    color: #FFFFFF !important;
+}
+
+body.light-mode .feedback-card.correct * {
+    color: #FFFFFF !important;
+}
+
+
+/* ==========================================
+   LIGHT MODE - QUIZ INFORMATION CARD
+========================================== */
+
+body.light-mode .feedback-card.info {
+    background: #F0E8FF !important;
+    border: 1px solid #D8C4F2 !important;
+    color: #3B2460 !important;
+}
+
+body.light-mode .feedback-card.info * {
+    color: #3B2460 !important;
+}
+
 }
