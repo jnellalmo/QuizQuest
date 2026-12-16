@@ -2115,32 +2115,35 @@ body.light-mode .feedback-card.info * {
     color: #3B2460 !important;
 }
 
+
 /* ==========================================
    LIGHT MODE - PROFILE CARD & LOGOUT BUTTON
 ========================================== */
 
-/* Logout button */
+/* NEXT ACHIEVEMENT CARD */
+body.light-mode #profileNextAchievement {
+    background: #E6D5F5 !important;
+    border: 1px solid #BFA1DF !important;
+    border-radius: 16px;
+    color: #382052 !important;
+}
+
+body.light-mode #profileNextAchievement strong,
+body.light-mode #profileNextAchievement p {
+    color: #382052 !important;
+}
+
+/* PROFILE LOGOUT BUTTON */
+body.light-mode #profileLogoutBtn,
 body.light-mode #settingsLogoutBtn {
-    background: #E4D5F5 !important;
-    border: 1px solid #BFA5DF !important;
-    color: #45236D !important;
+    background: #DCC7F0 !important;
+    border: 1px solid #B795D8 !important;
+    color: #382052 !important;
 }
 
+body.light-mode #profileLogoutBtn:hover,
 body.light-mode #settingsLogoutBtn:hover {
-    background: #D8C3EF !important;
-    border-color: #A98ACF !important;
+    background: #CFB5E9 !important;
+    border-color: #A783CC !important;
 }
-
-/* Next achievement card */
-body.light-mode .achievement-next-card {
-    background: #E9DDF6 !important;
-    border: 1px solid #CDB8E5 !important;
-    color: #45236D !important;
-}
-
-body.light-mode .achievement-next-card * {
-    color: #45236D !important;
-}
-
-
 
